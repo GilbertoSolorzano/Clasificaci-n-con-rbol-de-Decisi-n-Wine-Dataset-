@@ -8,7 +8,7 @@ wine = load_wine()
 x, y = wine.data, wine.target
 
 y_train, y_test, x_train, x_test = train_test_split(y,x,test_size=0.20,random_state=18)
-decision_tree1 = DecisionTreeClassifier(max_depth=6)
+decision_tree1 = DecisionTreeClassifier(max_depth=None)
 decision_tree = decision_tree1.fit(x_train, y_train)
 rules = export_text(decision_tree, feature_names=wine.feature_names)
 print(rules)
